@@ -104,8 +104,42 @@
         <tbody id="lista-rutinas"></tbody>
       </table>
     </div>
-  </section>
+  
+  <div class="bloque">
+      <h3>Socios y cuotas</h3>
+      <input type="month" id="mes-cuotas" class="fecha">
+      <p id="resumen-cuotas"></p>
+      <table class="tabla">
+        <thead><tr><th>Socio</th><th>Plan</th><th>Cuota</th><th>Estado</th><th></th></tr></thead>
+        <tbody id="lista-socios"></tbody>
+      </table>
 
+
+      <h3>Nuevo socio</h3>
+      <form id="form-socio" class="formulario">
+        <label>Nombre y apellido
+          <input type="text" id="s-nombre" required>
+        </label>
+        <label>WhatsApp
+          <input type="tel" id="s-telefono">
+        </label>
+        <label>Plan
+          <select id="s-plan">
+            <option>Todos los días</option>
+            <option>3 veces por semana</option>
+            <option>2 veces por semana</option>
+            <option>Adultos mayores</option>
+          </select>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="s-familiar"> Precio familiar (10% de descuento)
+        </label>
+        <button type="submit" class="boton">Agregar socio</button>
+      </form>
+      <p id="mensaje-socio" class="mensaje"></p>
+    </div>
+  </section>
+ 
 
   <script type="module" src="js/panel.js"></script>
 </body>

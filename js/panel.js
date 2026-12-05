@@ -41,6 +41,8 @@ async function revisarSesion() {
     mostrarPanel();
   } else {
     document.getElementById("login").hidden = false;
+    document.getElementById("mes-cuotas").value = aTexto(new Date()).slice(0, 7);
+  cargarSocios();
   }
 }
 
@@ -165,6 +167,126 @@ document.getElementById("form-rutina").addEventListener("submit", async (e) => {
   document.getElementById("form-rutina").reset();
   cargarRutinas();
 });
+// 6. CUOTAS
+const PRECIOS = {
+  "Todos los días": 35000,
+  "3 veces por semana": 30000,
+  "2 veces por semana": 26000,
+  "Adultos mayores": 26000,
+};
 
+
+// Cuánto paga un socio (con 10% menos si es precio familiar)
+function cuota(socio) {
+  const base = PRECIOS[socio.plan] || 0;
+  return socio.familiar ? Math.round(base * 0.9) : base;
+}
+
+
+// Muestra un número como plata: 35000 -> $35.000
+function plata(numero) {
+  return "$" + numero.toLocaleString("es-AR");
+}
+
+
+// Crea un botón chico con texto y acción
+function crearBoton(texto, accion) {
+  const boton = document.createElement("button");
+  boton.textContent = texto;
+  boton.className = "boton-chico";
+  boton.onclick = accion;
+  return boton;
+}
+
+
+async function cargarSocios() {
+  const mes = document.getElementById("mes-cuotas").value;
+  const lista = document.getElementById("lista-socios");
+  const resumen = document.getElementById("resumen-cuotas");
+  lista.innerHTML = "";
+
+
+  const socios = await supabase.from("socios").select("*").eq("activo", true).order("nombre");
+  const pagos = await supabase.from("pagos").select("*").eq("mes", mes);
+  if (socios.error || pagos.error) {
+    resumen.textContent = "No pudimos cargar los socios.";
+    return;
+  }
+
+
+  let pagaron = 0;
+  let recaudado = 0;
+
+
+  socios.data.forEach((s) => {
+    const pago = pagos.data.find((p) => p.socio_id === s.id);
+    const fila = document.createElement("tr");
+    celda(fila, s.nombre + (s.familiar ? " (familiar)" : ""));
+    celda(fila, s.plan);
+    celda(fila, plata(cuota(s)));
+
+
+    // Columna Estado
+    const estado = document.createElement("td");
+    if (pago) {
+      pagaron++;
+      recaudado += pago.monto;
+      estado.append("✅ " + pago.medio + " ");
+      estado.appendChild(crearBoton("Anular", async () => {
+        if (!confirm("¿Anular el pago de " + s.nombre + "?")) return;
+        await supabase.from("pagos").delete().eq("id", pago.id);
+        cargarSocios();
+      }));
+    } else {
+      estado.append("❌ Debe ");
+      ["Efectivo", "Transferencia"].forEach((medio) => {
+        estado.appendChild(crearBoton(medio, async () => {
+          await supabase.from("pagos").insert({ socio_id: s.id, mes: mes, monto: cuota(s), medio: medio });
+          cargarSocios();
+        }));
+      });
+    }
+    fila.appendChild(estado);
+
+
+    // Columna para dar de baja
+    const baja = document.createElement("td");
+    baja.appendChild(crearBoton("Dar de baja", async () => {
+      if (!confirm("¿Dar de baja a " + s.nombre + "?")) return;
+      await supabase.from("socios").update({ activo: false }).eq("id", s.id);
+      cargarSocios();
+    }));
+    fila.appendChild(baja);
+
+
+    lista.appendChild(fila);
+  });
+
+
+  resumen.textContent = "Pagaron " + pagaron + " de " + socios.data.length + " · Recaudado: " + plata(recaudado);
+}
+
+
+document.getElementById("mes-cuotas").addEventListener("change", cargarSocios);
+
+
+// Agregar socio nuevo
+document.getElementById("form-socio").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const mensaje = document.getElementById("mensaje-socio");
+  const { error } = await supabase.from("socios").insert({
+    nombre: document.getElementById("s-nombre").value.trim(),
+    telefono: document.getElementById("s-telefono").value.trim() || null,
+    plan: document.getElementById("s-plan").value,
+    familiar: document.getElementById("s-familiar").checked,
+  });
+  if (error) {
+    mensaje.textContent = "No se pudo agregar. Revisá los datos.";
+    return;
+  }
+  mensaje.textContent = "✅ Socio agregado.";
+  document.getElementById("form-socio").reset();
+  cargarSocios();
+});
 
 revisarSesion();
