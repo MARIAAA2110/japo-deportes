@@ -245,3 +245,12 @@ grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));  gap: 20px;
 .rutina h3 { margin-top: 0; }
 .etiquetas { color: #D0021B; font-weight: bold; font-size: 14px; }
 .rutina ul { padding-left: 20px; line-height: 1.7; }
+/* PANEL DE PROFES */
+.panel-barra { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.bloque { margin-top: 40px; }
+.boton-chico { padding: 8px 14px; border: none; border-radius: 8px; background: #111; color: white; font-weight: bold; cursor: pointer; }
+.fecha { padding: 10px; border: 1px solid #aaa; border-radius: 10px; font-size: 16px; }
+.tabla { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; }
+.tabla th, .tabla td { padding: 12px; border-bottom: 1px solid #ddd; text-align: left; }
+.tabla th { background: #111; color: white; }
+.formulario select, .formulario textarea { padding: 12px; border: 1px solid #aaa; border-radius: 10px; font-size: 16px; font-family: inherit; }

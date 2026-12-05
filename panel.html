@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Panel de profes · Japo Deportes</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+
+  <header class="cabecera">
+    <a href="index.html"><img src="img/logo.jpeg" alt="Japo Deportes" class="logo"></a>
+    <nav><a href="index.html">← Volver</a></nav>
+  </header>
+
+
+  <!-- LOGIN -->
+  <section id="login" class="seccion gris" hidden>
+    <h2>Acceso profes</h2>
+    <form id="form-login" class="formulario">
+      <label>Mail
+        <input type="email" id="email" required>
+      </label>
+      <label>Contraseña
+        <input type="password" id="password" required>
+      </label>
+      <button type="submit" class="boton">Entrar</button>
+    </form>
+    <p id="mensaje-login" class="mensaje"></p>
+  </section>
+
+
+  <!-- PANEL -->
+  <section id="panel" class="seccion gris" hidden>
+    <div class="panel-barra">
+      <h2>Panel de profes</h2>
+      <button id="salir" class="boton-chico">Cerrar sesión</button>
+    </div>
+
+
+    <div class="bloque">
+      <h3>Turnos del día</h3>
+      <input type="date" id="fecha-turnos" class="fecha">
+      <p id="total-turnos"></p>
+      <table class="tabla">
+        <thead><tr><th>Hora</th><th>Nombre</th><th>WhatsApp</th><th></th></tr></thead>
+        <tbody id="lista-turnos"></tbody>
+      </table>
+    </div>
+
+
+    <div class="bloque">
+      <h3>Cargar rutina</h3>
+      <form id="form-rutina" class="formulario">
+        <label>Título
+          <input type="text" id="r-titulo" required>
+        </label>
+        <label>Objetivo
+          <select id="r-objetivo">
+            <option>Fuerza</option>
+            <option>Hipertrofia</option>
+            <option>Bajar de peso</option>
+            <option>Resistencia</option>
+            <option>Movilidad</option>
+            <option>Adultos mayores</option>
+          </select>
+        </label>
+        <label>Grupo muscular
+          <select id="r-grupo">
+            <option>Piernas</option>
+            <option>Pecho</option>
+            <option>Espalda</option>
+            <option>Hombros</option>
+            <option>Brazos</option>
+            <option>Abdomen</option>
+            <option>Cuerpo completo</option>
+          </select>
+        </label>
+        <label>Nivel
+          <select id="r-nivel">
+            <option>Principiante</option>
+            <option>Intermedio</option>
+            <option>Avanzado</option>
+          </select>
+        </label>
+        <label>Ejercicios (separados con ;)
+          <textarea id="r-ejercicios" rows="4" required placeholder="Sentadilla 3x12; Prensa 3x12; Gemelos 3x15"></textarea>
+        </label>
+        <label>Indicaciones (opcional)
+          <input type="text" id="r-indicaciones">
+        </label>
+        <button type="submit" class="boton">Guardar rutina</button>
+      </form>
+      <p id="mensaje-rutina" class="mensaje"></p>
+    </div>
+
+
+    <div class="bloque">
+      <h3>Rutinas cargadas</h3>
+      <table class="tabla">
+        <thead><tr><th>Título</th><th>Objetivo</th><th>Grupo</th><th></th></tr></thead>
+        <tbody id="lista-rutinas"></tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <script type="module" src="js/panel.js"></script>
+</body>
+</html>
