@@ -209,3 +209,30 @@ grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));  gap: 20px;
   text-decoration: none;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 }
+/* TURNOS */
+.seccion h3 { margin: 28px 0 12px; text-transform: uppercase; }
+.opciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 10px;
+}
+.opciones button {
+  padding: 14px 8px;
+  border: 2px solid #ccc;
+  border-radius: 12px;
+  background: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.opciones button small { font-weight: normal; font-size: 13px; }
+.opciones button.activo { background: #D0021B; border-color: #D0021B; color: white; }
+.opciones button:disabled { background: #eee; color: #888; cursor: not-allowed; }
+.formulario { display: flex; flex-direction: column; gap: 14px; max-width: 420px; }
+.formulario label { display: flex; flex-direction: column; gap: 6px; font-weight: bold; }
+.formulario input { padding: 12px; border: 1px solid #aaa; border-radius: 10px; font-size: 16px; }
+.formulario .boton { border: none; cursor: pointer; font-size: 16px; }
+.mensaje { font-size: 18px; font-weight: bold; margin-top: 20px; }

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservá tu turno · Japo Deportes</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <a href="index.html"><img src="img/logo.jpeg" alt="Japo Deportes" class="logo"></a>
+    <nav><a href="index.html">← Volver</a></nav>
+  </header>
+
+  <section class="seccion gris">
+    <h2>Reservá tu turno</h2>
+    <p class="bajada">Elegí el día, el horario y completá tus datos. <strong>La primera clase es gratis.</strong></p>
+
+    <h3>1. Día</h3>
+    <div id="dias" class="opciones"></div>
+
+    <h3>2. Horario</h3>
+    <div id="horarios" class="opciones"><p>Primero elegí un día.</p></div>
+
+    <h3>3. Tus datos</h3>
+    <form id="formulario" class="formulario">
+      <label>Nombre y apellido
+        <input type="text" id="nombre" required minlength="3" maxlength="80">
+      </label>
+      <label>WhatsApp
+        <input type="tel" id="telefono" required minlength="8" maxlength="20" placeholder="Ej: 2664123456">
+      </label>
+      <button type="submit" class="boton">Confirmar turno</button>
+    </form>
+
+    <p id="mensaje" class="mensaje"></p>
+  </section>
+
+  <script type="module" src="js/turnos.js"></script>
+</body>
+</html>
