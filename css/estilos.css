@@ -236,3 +236,12 @@ grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));  gap: 20px;
 .formulario input { padding: 12px; border: 1px solid #aaa; border-radius: 10px; font-size: 16px; }
 .formulario .boton { border: none; cursor: pointer; font-size: 16px; }
 .mensaje { font-size: 18px; font-weight: bold; margin-top: 20px; }
+/* RUTINAS */
+.filtros { display: flex; flex-wrap: wrap; gap: 14px; margin: 20px 0 28px; }
+.filtros label { display: flex; flex-direction: column; gap: 6px; font-weight: bold; }
+.filtros select { padding: 10px; border: 1px solid #aaa; border-radius: 10px; font-size: 16px; min-width: 200px; }
+.rutinas { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.rutina { background: white; border-top: 4px solid #D0021B; border-radius: 16px; padding: 24px; }
+.rutina h3 { margin-top: 0; }
+.etiquetas { color: #D0021B; font-weight: bold; font-size: 14px; }
+.rutina ul { padding-left: 20px; line-height: 1.7; }

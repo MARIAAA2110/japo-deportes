@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rutinas · Japo Deportes</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+
+  <header class="cabecera">
+    <a href="index.html"><img src="img/logo.jpeg" alt="Japo Deportes" class="logo"></a>
+    <nav><a href="index.html">← Volver</a></nav>
+  </header>
+
+
+  <section class="seccion gris">
+    <h2>Rutinas</h2>
+    <p class="bajada">Elegí tu objetivo y el grupo muscular. <strong>Ante cualquier duda, consultá al profe.</strong></p>
+
+
+    <div class="filtros">
+      <label>Objetivo
+        <select id="filtro-objetivo"><option value="">Todos</option></select>
+      </label>
+      <label>Grupo muscular
+        <select id="filtro-grupo"><option value="">Todos</option></select>
+      </label>
+    </div>
+
+
+    <div id="lista" class="rutinas">Cargando rutinas…</div>
+  </section>
+
+
+  <script type="module" src="js/rutinas.js"></script>
+</body>
+</html>
