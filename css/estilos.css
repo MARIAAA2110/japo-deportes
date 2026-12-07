@@ -259,3 +259,4 @@ grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));  gap: 20px;
 .tabla td .boton-chico { margin: 2px; }
 .formulario .check { flex-direction: row; align-items: center; font-weight: normal; }
 .tabla { color: #111; }
+.whatsapp { bottom: 90px; }
