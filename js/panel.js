@@ -47,12 +47,27 @@ async function revisarSesion() {
 }
 
 
-function mostrarPanel() {
+async function mostrarPanel() {
   document.getElementById("login").hidden = true;
   document.getElementById("panel").hidden = false;
-  document.getElementById("fecha-turnos").value = aTexto(new Date());
-  cargarTurnos();
+
+  // ¿Quién entró y qué rol tiene?
+  const { data: usuario } = await supabase.auth.getUser();
+  const { data: perfil } = await supabase.from("perfiles").select("nombre, rol").eq("id", usuario.user.id).maybeSingle();
+  const esAdmin = perfil !== null && perfil.rol === "admin";
+
+  document.getElementById("saludo").textContent = perfil ? "Hola, " + perfil.nombre + " 👋" : "";
+  document.getElementById("bloque-turnos").hidden = !esAdmin;
+  document.getElementById("bloque-socios").hidden = !esAdmin;
+
   cargarRutinas();
+
+  if (esAdmin) {
+    document.getElementById("fecha-turnos").value = aTexto(new Date());
+    cargarTurnos();
+    document.getElementById("mes-cuotas").value = aTexto(new Date()).slice(0, 7);
+    cargarSocios();
+  }
 }
 
 
