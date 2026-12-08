@@ -162,12 +162,17 @@ document.getElementById("form-rutina").addEventListener("submit", async (e) => {
   e.preventDefault();
   const mensaje = document.getElementById("mensaje-rutina");
   mensaje.textContent = "Guardando…";
+  const marcados = [...document.querySelectorAll('input[name="grupo"]:checked')].map((c) => c.value);
+  if (marcados.length === 0) {
+    mensaje.textContent = "Marcá al menos un grupo muscular.";
+    return;
+  }
 
 
   const { error } = await supabase.from("rutinas").insert({
     titulo: document.getElementById("r-titulo").value.trim(),
     objetivo: document.getElementById("r-objetivo").value,
-    grupo: document.getElementById("r-grupo").value,
+    grupo: marcados.join(", "),
     nivel: document.getElementById("r-nivel").value,
     ejercicios: document.getElementById("r-ejercicios").value.trim(),
     indicaciones: document.getElementById("r-indicaciones").value.trim() || null,

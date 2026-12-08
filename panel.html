@@ -68,17 +68,17 @@
             <option>Adultos mayores</option>
           </select>
         </label>
-        <label>Grupo muscular
-          <select id="r-grupo">
-            <option>Piernas</option>
-            <option>Pecho</option>
-            <option>Espalda</option>
-            <option>Hombros</option>
-            <option>Brazos</option>
-            <option>Abdomen</option>
-            <option>Cuerpo completo</option>
-          </select>
-        </label>
+       <fieldset class="grupos">
+          <legend>Grupo muscular (podés marcar varios)</legend>
+          <label><input type="checkbox" name="grupo" value="Piernas"> Piernas</label>
+          <label><input type="checkbox" name="grupo" value="Glúteos"> Glúteos</label>
+          <label><input type="checkbox" name="grupo" value="Pecho"> Pecho</label>
+          <label><input type="checkbox" name="grupo" value="Espalda"> Espalda</label>
+          <label><input type="checkbox" name="grupo" value="Hombros"> Hombros</label>
+          <label><input type="checkbox" name="grupo" value="Brazos"> Brazos</label>
+          <label><input type="checkbox" name="grupo" value="Abdomen"> Abdomen</label>
+          <label><input type="checkbox" name="grupo" value="Cuerpo completo"> Cuerpo completo</label>
+        </fieldset>
         <label>Nivel
           <select id="r-nivel">
             <option>Principiante</option>
@@ -86,8 +86,8 @@
             <option>Avanzado</option>
           </select>
         </label>
-        <label>Ejercicios (separados con ;)
-          <textarea id="r-ejercicios" rows="4" required placeholder="Sentadilla 3x12; Prensa 3x12; Gemelos 3x15"></textarea>
+        <label>Ejercicios (uno por renglón · si tiene video, pegá el link al final del renglón)
+          <textarea id="r-ejercicios" rows="8" required placeholder="Sentadilla búlgara 3x10 https://youtube.com/..."></textarea>
         </label>
         <label>Indicaciones (opcional)
           <input type="text" id="r-indicaciones">

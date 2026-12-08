@@ -260,3 +260,10 @@ grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));  gap: 20px;
 .formulario .check { flex-direction: row; align-items: center; font-weight: normal; }
 .tabla { color: #111; }
 .whatsapp { bottom: 90px; }
+/* RUTINAS MÁS PROLIJAS */
+.rutina { overflow-wrap: anywhere; }
+.rutina li { margin-bottom: 6px; }
+.video { display: inline-block; padding: 2px 10px; background: #D0021B; color: white; border-radius: 999px; font-size: 13px; font-weight: bold; text-decoration: none; }
+.grupos { border: 1px solid #aaa; border-radius: 10px; padding: 12px; display: flex; flex-wrap: wrap; gap: 10px 18px; }
+.grupos legend { font-weight: bold; padding: 0 6px; }
+.formulario .grupos label { flex-direction: row; align-items: center; gap: 6px; font-weight: normal; }

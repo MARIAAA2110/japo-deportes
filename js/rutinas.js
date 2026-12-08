@@ -7,6 +7,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 
 let rutinas = [];
+const SALTO = String.fromCharCode(10); // el "Enter" de un renglón
 
 
 // 1. Trae todas las rutinas de Supabase
@@ -27,7 +28,7 @@ async function cargarRutinas() {
 // 2. Arma las opciones de los filtros con lo que hay cargado
 function llenarFiltro(idSelect, campo) {
   const select = document.getElementById(idSelect);
-  const valores = [...new Set(rutinas.map((r) => r[campo]))];
+ const valores = [...new Set(rutinas.flatMap((r) => r[campo].split(", ")))];
   valores.forEach((valor) => {
     const opcion = document.createElement("option");
     opcion.value = valor;
@@ -46,7 +47,7 @@ function mostrar() {
 
 
   const filtradas = rutinas.filter((r) =>
-    (objetivo === "" || r.objetivo === objetivo) && (grupo === "" || r.grupo === grupo)
+    (objetivo === "" || r.objetivo === objetivo) && (grupo === "" || r.grupo.split(", ").includes(grupo))
   );
 
 
@@ -70,14 +71,24 @@ function mostrar() {
     etiquetas.textContent = r.objetivo + " · " + r.grupo + " · " + r.nivel;
 
 
-    const ejercicios = document.createElement("ul");
-    r.ejercicios.split(";").forEach((ejercicio) => {
-      if (ejercicio.trim() === "") return;
+   const ejercicios = document.createElement("ul");
+    r.ejercicios.split(SALTO).join(";").split(";").forEach((linea) => {
+      if (linea.trim() === "") return;
       const item = document.createElement("li");
-      item.textContent = ejercicio.trim();
+      linea.trim().split(" ").forEach((palabra) => {
+        if (palabra.startsWith("http")) {
+          const link = document.createElement("a");
+          link.href = palabra;
+          link.target = "_blank";
+          link.textContent = "▶️ Ver video";
+          link.className = "video";
+          item.append(" ", link);
+        } else {
+          item.append(palabra + " ");
+        }
+      });
       ejercicios.appendChild(item);
     });
-
 
     tarjeta.append(titulo, etiquetas, ejercicios);
 
