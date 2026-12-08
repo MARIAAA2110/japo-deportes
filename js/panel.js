@@ -347,8 +347,7 @@ let rutinasPanel = [];
 // Llena la lista de socios (solo los que tienen WhatsApp)
 async function cargarSociosParaEnviar() {
   const elegir = document.getElementById("e-socio");
-  elegir.innerHTML = '<option value="">Escribir el número a mano</option>';
-  const { data, error } = await supabase.from("socios").select("nombre, telefono").eq("activo", true).order("nombre");
+elegir.innerHTML = '<option value="">Elegí un socio</option>';  const { data, error } = await supabase.from("socios").select("nombre, telefono").eq("activo", true).order("nombre");
   if (error) return;
   data.forEach((s) => {
     if (!s.telefono) return;
@@ -359,10 +358,6 @@ async function cargarSociosParaEnviar() {
   });
 }
 
-// Al elegir un socio, se completa su número
-document.getElementById("e-socio").addEventListener("change", (e) => {
-  document.getElementById("e-telefono").value = e.target.value;
-});
 
 // Arma el mensaje y abre WhatsApp
 document.getElementById("form-enviar").addEventListener("submit", (e) => {
@@ -371,9 +366,9 @@ document.getElementById("form-enviar").addEventListener("submit", (e) => {
   const r = rutinasPanel.find((x) => String(x.id) === document.getElementById("e-rutina").value);
 
   // Deja solo los números del teléfono
-  let numero = document.getElementById("e-telefono").value.split("").filter((c) => c >= "0" && c <= "9").join("");
+ let numero = document.getElementById("e-socio").value.split("").filter((c) => c >= "0" && c <= "9").join("");
   if (!r || numero.length < 8) {
-    mensaje.textContent = "Elegí una rutina y poné un WhatsApp válido.";
+    mensaje.textContent = "Elegí una rutina y un socio.";
     return;
   }
   if (numero.startsWith("0")) numero = numero.slice(1);
