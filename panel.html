@@ -105,6 +105,22 @@
         <tbody id="lista-rutinas"></tbody>
       </table>
     </div>
+   <div class="bloque">
+      <h3>Enviar rutina por WhatsApp</h3>
+      <form id="form-enviar" class="formulario">
+        <label>Rutina
+          <select id="e-rutina" required></select>
+        </label>
+        <label>Socio
+          <select id="e-socio"><option value="">Escribir el número a mano</option></select>
+        </label>
+        <label>WhatsApp
+          <input type="tel" id="e-telefono" placeholder="Ej: 2664123456">
+        </label>
+        <button type="submit" class="boton">📲 Abrir WhatsApp</button>
+      </form>
+      <p id="mensaje-enviar" class="mensaje"></p>
+    </div>
   
   <div class="bloque" id="bloque-socios">
       <h3>Socios y cuotas</h3>

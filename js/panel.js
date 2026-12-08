@@ -61,6 +61,33 @@ async function mostrarPanel() {
   document.getElementById("bloque-socios").hidden = !esAdmin;
 
   cargarRutinas();
+  async function cargarRutinas() {
+  const lista = document.getElementById("lista-rutinas");
+  const elegir = document.getElementById("e-rutina");
+  lista.innerHTML = "";
+  elegir.innerHTML = "";
+  const { data, error } = await supabase.from("rutinas").select("*").order("creado", { ascending: false });
+  if (error) return;
+  rutinasPanel = data;
+
+  data.forEach((r) => {
+    const fila = document.createElement("tr");
+    celda(fila, r.titulo);
+    celda(fila, r.objetivo);
+    celda(fila, r.grupo);
+    botonBorrar(fila, async () => {
+      if (!confirm("¿Borrar la rutina " + r.titulo + "?")) return;
+      await supabase.from("rutinas").delete().eq("id", r.id);
+      cargarRutinas();
+    });
+    lista.appendChild(fila);
+
+    const opcion = document.createElement("option");
+    opcion.value = r.id;
+    opcion.textContent = r.titulo;
+    elegir.appendChild(opcion);
+  });
+}
 
   if (esAdmin) {
     document.getElementById("fecha-turnos").value = aTexto(new Date());
@@ -137,10 +164,12 @@ document.getElementById("fecha-turnos").addEventListener("change", cargarTurnos)
 // 4. Lista de rutinas cargadas
 async function cargarRutinas() {
   const lista = document.getElementById("lista-rutinas");
+  const elegir = document.getElementById("e-rutina");
   lista.innerHTML = "";
-  const { data, error } = await supabase.from("rutinas").select("id, titulo, objetivo, grupo").order("creado", { ascending: false });
+  elegir.innerHTML = "";
+  const { data, error } = await supabase.from("rutinas").select("*").order("creado", { ascending: false });
   if (error) return;
-
+  rutinasPanel = data;
 
   data.forEach((r) => {
     const fila = document.createElement("tr");
@@ -153,10 +182,13 @@ async function cargarRutinas() {
       cargarRutinas();
     });
     lista.appendChild(fila);
+
+    const opcion = document.createElement("option");
+    opcion.value = r.id;
+    opcion.textContent = r.titulo;
+    elegir.appendChild(opcion);
   });
 }
-
-
 // 5. Guardar una rutina nueva
 document.getElementById("form-rutina").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -308,5 +340,53 @@ document.getElementById("form-socio").addEventListener("submit", async (e) => {
   document.getElementById("form-socio").reset();
   cargarSocios();
 });
+// 7. ENVIAR RUTINA POR WHATSAPP
+const SALTO = String.fromCharCode(10); // el "Enter" de un renglón
+let rutinasPanel = [];
 
+// Llena la lista de socios (solo los que tienen WhatsApp)
+async function cargarSociosParaEnviar() {
+  const elegir = document.getElementById("e-socio");
+  elegir.innerHTML = '<option value="">Escribir el número a mano</option>';
+  const { data, error } = await supabase.from("socios").select("nombre, telefono").eq("activo", true).order("nombre");
+  if (error) return;
+  data.forEach((s) => {
+    if (!s.telefono) return;
+    const opcion = document.createElement("option");
+    opcion.value = s.telefono;
+    opcion.textContent = s.nombre;
+    elegir.appendChild(opcion);
+  });
+}
+
+// Al elegir un socio, se completa su número
+document.getElementById("e-socio").addEventListener("change", (e) => {
+  document.getElementById("e-telefono").value = e.target.value;
+});
+
+// Arma el mensaje y abre WhatsApp
+document.getElementById("form-enviar").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const mensaje = document.getElementById("mensaje-enviar");
+  const r = rutinasPanel.find((x) => String(x.id) === document.getElementById("e-rutina").value);
+
+  // Deja solo los números del teléfono
+  let numero = document.getElementById("e-telefono").value.split("").filter((c) => c >= "0" && c <= "9").join("");
+  if (!r || numero.length < 8) {
+    mensaje.textContent = "Elegí una rutina y poné un WhatsApp válido.";
+    return;
+  }
+  if (numero.startsWith("0")) numero = numero.slice(1);
+  if (!numero.startsWith("54")) numero = "549" + numero;
+
+  const renglones = ["💪 Japo Deportes · " + r.titulo, r.objetivo + " · " + r.grupo + " · " + r.nivel, ""];
+  r.ejercicios.split(SALTO).join(";").split(";").forEach((linea) => {
+    if (linea.trim() !== "") renglones.push("• " + linea.trim());
+  });
+  if (r.indicaciones) renglones.push("", r.indicaciones);
+  renglones.push("", "Ante cualquier duda, consultá al profe. ¡Rendirse nunca fue una opción!");
+
+  window.open("https://wa.me/" + numero + "?text=" + encodeURIComponent(renglones.join(SALTO)), "_blank");
+  mensaje.textContent = "✅ Se abrió WhatsApp. Revisá el mensaje y tocá Enviar.";
+});
 revisarSesion();
